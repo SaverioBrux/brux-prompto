@@ -7,10 +7,13 @@ data): say so in the intro. Never leave any other template bracket unfilled.
 The templates are in English. Write the final prompt in the user's language, translating
 the labels and keeping them consistent within one prompt (see SKILL.md, "Language").
 
-Contents: Light · Medium · Full (interactive) · Process block for unattended runs · Project-memory block ·
+Contents: Light · Medium · Full (interactive) · Process block for unattended runs ·
 Final-report block · Research block · Coding lines · Deepening prompt · Premortem prompt ·
-Second-critic prompt · Interview kickoff · Prior-art block · Skill line · Plan-only prompt · Handoff brief · Orchestrator block ·
+Second-critic prompt · Interview kickoff · Skill line · Plan-only prompt · Orchestrator block ·
 Debug: symptom to fix
+
+In their own files: the project-memory block (`project-memory.md`), the prior-art block
+(`prior-art.md`), the handoff template (`handoff.md`).
 
 ## Light
 
@@ -36,7 +39,7 @@ Done when:
 - [testable criterion]
 
 Before delivering, compare the output with the criteria. Flag assumptions or weak points in
-at most two lines after the output, outside any length limit set above.
+at most two lines after the output, outside any length limit or list set above.
 ```
 
 For a prompt that will run on Claude Opus 5, leave that last line out (see
@@ -95,7 +98,10 @@ Limits:
 
 Replace the "Process" block of the full template with this when nobody will be watching.
 Always pair it with the Final-report block and an "Ask me before" line; in a Medium
-prompt, add all three at the end.
+prompt, add all three at the end. The "done" criteria must allow for skipped items ("changed,
+no change needed, or skipped with the reason"). If the user can be reached during the run,
+replace the "Nobody can answer" line with: "Stop only for the actions listed under 'Ask me
+before' or for a decision only I can make."
 
 ```text
 Process (autonomous work):
@@ -103,41 +109,12 @@ Process (autonomous work):
   continue when you can go on by yourself.
 - Faced with ordinary obstacles (errors, timeouts, empty results, tools that fail),
   diagnose first, then retry or change route with the access you have.
-- Stop only if a decision of mine is really needed, if you find a block put there on
-  purpose (a file not to touch, access denied deliberately), or before the actions
-  listed under "Ask me before". If nobody can answer during the run, skip those actions
-  and decisions, finish everything else, and list them in the final report for me.
+- Nobody can answer during the run, so don't wait for me. Skip the actions listed under
+  "Ask me before", the decisions that are mine and anything blocked on purpose (a file not
+  to touch, access denied deliberately). Finish everything else, and list what you skipped,
+  and why, in the final report.
 - Every so often, write one line on where you are.
 - Close with a final report that stands on its own.
-```
-
-## Project-memory block
-
-Add to prompts for an agent connected to a project folder when the work spans several
-sessions (see SKILL.md, "Project memory"). Use `AGENTS.md` instead of `CLAUDE.md` for
-non-Claude agents, and there replace the @STATUS.md sentence with "read STATUS.md at the
-start of every session". If the project already has these files, the prompt says to read
-and update them and keeps only the rules they lack. For a scheduled prompt sent again at every run, drop
-the sentence about copying the rules from this message: the message comes back each time.
-
-```text
-Project memory (every session starts from zero: only what is written in these files
-remains).
-- CLAUDE.md, what stays true: what the project is and its goal, the rules, how to
-  verify, the "done" criteria, what needs my confirmation, and these memory rules. Copy
-  them there from this message in the first session: this message will not be there
-  next time. Keep it short. If it already exists, update it without overwriting it. It must contain, on
-  a line of its own and without quotes or backticks, the text @STATUS.md: that way the
-  status is loaded automatically.
-- STATUS.md, what changes: date · where we are · done · in progress · next steps (the
-  first one doable without me) · decisions with their reason and rejected options with
-  why · open questions · known problems. Rewrite it to the current state at every
-  milestone and before ending the session, with exact names, numbers and paths. It must
-  stay readable in one minute.
-- At the start of a session, check that STATUS.md matches the real files. If it
-  doesn't, correct it and tell me.
-- If the decisions become many, move the old ones to DECISIONS.md with the date. A
-  changed decision is a new entry that marks the old one as superseded.
 ```
 
 ## Final-report block
@@ -235,30 +212,6 @@ Idea:
 [paste here]
 ```
 
-## Prior-art block
-
-Put it as the first phase of any build prompt when the existing landscape was not
-checked before writing (see SKILL.md, Step 3). When it was checked, replace it with the
-concrete list: "Start from: [project, link] for [part]; build from scratch only [part]".
-
-```text
-Before building anything, look at what already exists:
-- official material: SDK, API, documentation, announced changes;
-- open-source projects (GitHub and similar): libraries, community SDKs, demo apps; for
-  each, note the licence and the date of the last update;
-- the community (Reddit, Discord, forums): what works, what breaks, what is missing;
-- products and apps that already do this job, including paid ones.
-
-Report a short list with links: what each one does, what state it is in, where it stops.
-Then propose three routes (reuse, extend or combine, build from scratch only the
-uncovered part) with the one you recommend and why. Wait for my choice before building.
-```
-
-For unattended runs, replace the last sentence with: "Choose the route that reaches the
-objective with the least new work, write in one line why, and go on." For a recurring
-prompt, add: "Do this survey only at the first run and save it in the project files;
-later runs read it."
-
 ## Skill line
 
 Add to any Medium or Heavy prompt that runs on an agent able to install things.
@@ -283,51 +236,6 @@ Context:
 
 Propose 2-3 routes with pros and cons and the one you recommend. Have me confirm the key
 decisions. If you lack context, ask me questions before planning.
-```
-
-## Handoff brief
-
-Fill it from the conversation, following the rules in SKILL.md ("Handoff brief"). Delete
-the parts that are empty. The closing lines are for the receiver. Keep them for an agent
-that works alone; for a chat where the user reads each reply, drop the second and third
-bullets of section 8.
-
-```text
-HANDOFF BRIEF: [name of the work]
-The reader has not seen the previous conversation: everything needed is here.
-
-1. Objective
-[one sentence]
-Done when: [the checks I will use to say it worked]
-
-2. Decided
-- [final decision]; why: [reason in a few words]
-Rejected: [option]; why: [reason]
-
-3. Facts
-[exact names, numbers, dates, links and file names the work depends on]
-
-4. Already done
-[what has been completed, so it isn't redone]
-
-5. Ask me before
-[action]; why: [reason]
-
-6. Open
-[only what is truly still undecided]
-
-7. Step list
-[ ] [first step, doable without me]
-[ ] [step]
-
-8. How to work
-- If you have access to files or connected apps, before acting open the ones that may
-  matter, even if this brief doesn't name them.
-- Follow the list and tick each step. Don't close by announcing the next step: do it.
-  Don't offer to continue: continue.
-- Stop only for what is under "Ask me before" or for a decision only I can make.
-- Don't reopen what is under "Decided". If you find something that contradicts it, tell me.
-- Close with a short recap: what you did, what you verified, what comes next.
 ```
 
 ## Orchestrator block
@@ -364,6 +272,7 @@ When the user brings a prompt and a result that disappointed, match the symptom:
 
 | Symptom | Likely cause | Patch |
 |---|---|---|
+| Counts or claims you cannot check | nothing asks for the evidence behind them | number the items, cite the numbers behind every count, mark computed figures and proposals |
 | Generic, could-be-anyone output | no context, no examples, digested inputs | add audience and purpose, real examples, rawer material |
 | Answered the wrong question (a summary when actions were needed) | the request names an activity, not the result wanted | state the result and its shape (who, what, by when) as the objective |
 | Right content, wrong shape | format described vaguely | definition of done + an example of the shape |
@@ -374,9 +283,9 @@ When the user brings a prompt and a result that disappointed, match the symptom:
 | Did suggestions instead of the work | action not named | "make the changes", not "can you suggest" |
 | Over-built, added things nobody asked | scope left open | state scope and what is out of scope, with the reason |
 | Ignored part of the brief | prompt too long or contradictory | cut, resolve the conflict, request at the end |
-| Built from zero something that already exists | no look at prior art | "Already exists" scan, or the prior-art block as first phase |
-| New chat redid or contradicted earlier work | context lost between sessions | handoff brief with decisions, reasons and what is done |
-| Each new agent session starts lost, re-explores the folder | no memory on disk | project-memory block: instructions file + status file |
+| Built from zero something that already exists | no look at prior art | "Already exists" scan, or the prior-art block (`prior-art.md`) as first phase |
+| New chat redid or contradicted earlier work | context lost between sessions | handoff brief (`handoff.md`) |
+| Each new agent session starts lost, re-explores the folder | no memory on disk | project-memory block (`project-memory.md`) |
 | Too timid, only safe tweaks | small target, fear of failing | bigger target framed as solvable, permission to fail, existence proof |
 
 If none fits, ask for the one thing the user expected and didn't get, and add that as an

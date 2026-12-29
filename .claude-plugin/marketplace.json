@@ -1,0 +1,12 @@
+{
+  "name": "saveriobrux",
+  "description": "Agent skills by SaverioBrux.",
+  "owner": { "name": "SaverioBrux" },
+  "plugins": [
+    {
+      "name": "brux-prompto",
+      "source": "./",
+      "description": "Weighs the task, then writes the prompt for an AI model or agent."
+    }
+  ]
+}

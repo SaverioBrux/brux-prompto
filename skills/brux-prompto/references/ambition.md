@@ -13,9 +13,9 @@ crew groups and the premortem.
 ## Altitude: climb from task to outcome
 
 Build a short ladder, usually three rungs above the plain task. Add a third question to
-the two in SKILL.md Step 1: **which past constraint does this process exist for?** Many routines date
-from when humans had to sift data by hand; if that constraint is gone, the process can be
-redesigned.
+the two in SKILL.md Step 1: **which past constraint does this process exist for?** Many
+routines date from when humans had to sift data by hand; if that constraint is gone, the
+process can be redesigned.
 
 Typical rungs:
 1. **Understand** instead of fill in: all available data, explain what changed, why, and
@@ -51,9 +51,9 @@ Pick the moves that fit:
 This is where the most surprising results tend to come from, and where people are least
 creative, so do the imagining for the user.
 
-1. **Nouns to verbs:** rewrite the deliverable as what it must achieve. "A monthly
-   report" becomes "let three managers see what changed, trust the cause and pick an
-   action before the meeting ends". The verbs reveal the useful fields.
+1. **Nouns to verbs:** rewrite the deliverable as what it must achieve. "A monthly report"
+   becomes "let the readers see what changed, trust the cause and pick an action". The
+   verbs reveal the useful fields.
 2. **Crew in three groups:**
    - **Make it right:** analyst, statistician, domain specialist.
    - **Make it land:** journalist, editor, information designer, motion/audio designer.
@@ -72,7 +72,8 @@ the stakes justify it; otherwise sequence the methods in one run.
 ## Ambition map template
 
 Show it before the spec for Heavy tasks (see SKILL.md, "Output format"). About 300
-words: one line per rung or move, no explanations beyond the judge.
+words: one line per rung or move, no explanations beyond the judge. Drop the lines that add
+nothing, such as "Already exists" when Step 3 did not apply.
 
 ```text
 **The task:** [as it is today, in one line]

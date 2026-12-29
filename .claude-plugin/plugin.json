@@ -1,0 +1,11 @@
+{
+  "name": "brux-prompto",
+  "displayName": "Brux Prompto",
+  "version": "1.1.0",
+  "description": "Weighs the task, then writes the prompt: one line for small things, a spec with an outside check for the ones that matter. Also improves and debugs prompts and writes handoff briefs.",
+  "author": { "name": "SaverioBrux", "url": "https://github.com/SaverioBrux" },
+  "homepage": "https://github.com/SaverioBrux/brux-prompto",
+  "repository": "https://github.com/SaverioBrux/brux-prompto",
+  "license": "MIT",
+  "keywords": ["prompt", "prompt-engineering", "spec", "handoff", "verification"]
+}

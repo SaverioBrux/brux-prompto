@@ -2,6 +2,75 @@
 
 This file is for maintainers. SKILL.md does not name it, so the model does not load it.
 
+## 1.1.0 - 29 December 2026
+
+A shorter skill, current model notes, and a plugin.
+
+Changed:
+
+- SKILL.md went from 496 lines and about 4,900 words to 276 lines and about 2,950 words,
+  closer to the size the Agent Skills specification recommends (under 5,000 tokens). The handoff rules, the
+  survey of what already exists and the project-memory rules moved to files of their own,
+  each next to its block (`handoff.md`, `prior-art.md`, `project-memory.md`).
+- New group of lines that make a result checkable: numbered items cited behind every count,
+  computed figures worked out and marked, proposals marked, "verified" only for what a
+  real result showed. New row for it in the Debug table (fifteen symptoms now).
+- If the user's own request plus one or two lines gets the same result, that is the prompt.
+- `claude-notes.md` rewritten for Claude Opus 5.6, Sonnet 5.6 and Fable 5.2: a table by
+  model, effort levels (medium as the starting point on the 5.6 models), which model
+  switches drop the earlier thinking. The old claim that only moving down a tier drops it
+  no longer holds.
+- New `other-models.md`: what OpenAI's and Google's guides agree on and where they differ.
+  No per-tool recipes, on purpose.
+- The unattended Process block no longer says both "stop" and "skip" when nobody can answer,
+  and the done criteria allow for skipped items.
+- New self-review checks: the material covers every comparison asked for; what the user is
+  told about the prompt is really in it. Limits, exclusions and design choices the skill
+  adds are named to the user, like the numbers it picks. A backup or a tested undo before
+  bulk changes to the user's files.
+- Handoff: "reason not stated" only where the receiver might reopen the decision; a risk
+  nobody discussed is told to the user, outside the brief.
+- `toolkits.md` is skipped until the user has filled it in.
+
+Added:
+
+- `.claude-plugin/` (plugin and marketplace manifests) and `evals/`, ten cases for
+  `claude plugin eval`: seven that should use the skill, three that should not.
+- README: the side-by-side test run again on Claude Opus 5.6, with a third version (plain
+  request plus one line) that does as well on checkable counts.
+
+Checks done for this release:
+
+- `claude-notes.md` and `other-models.md` compared on 29 December 2026 with Anthropic's
+  guides for Opus 5.6, Sonnet 5.6 and Fable 5.2, its effort and preserved-thinking pages,
+  the Claude Code memory and prompt-caching docs, OpenAI's GPT-6.3 and reasoning guides, and
+  Google's prompt design strategies.
+- `claude plugin validate --profile directory` passes, with one warning: no icon yet.
+  `npx skills add <folder> --list` finds the skill.
+- Twenty-three answers written by fresh agents that read the skill from disk, in English and
+  Italian, across every mode and weight; twenty of them judged by a separate reviewer in
+  two passes. All eleven answers with a written criterion passed. The first pass found
+  eight defects, the second five inconsistencies, one of them a 1.0.0 rule lost in the cut;
+  all were fixed.
+- After the last fixes, the monthly report and the restaurant reviews were rerun. The
+  review prompt was then run on the test data with known answers: the four complaint counts
+  match, each with its review numbers, and the complaint that was only in old reviews was
+  flagged before the ranking. The maintainer's model read these two, not the reviewer.
+- Triggering, measured by hand on Claude Opus 5.6: the ten requests in `evals/`, one run
+  each, sent as they are to fresh agents with the skill installed. It loaded on the seven
+  that should use it and stayed out of the three that should not. The installed copy was
+  1.0.0, whose description is identical to this one.
+
+Not checked for this release:
+
+- `claude plugin eval` itself: the cases were not run with the tool, so there are no three
+  runs per case and no baseline. The agents that measured triggering could also see the
+  author's project notes, which mention the skill.
+- Installing as a plugin from the marketplace file, and the 1.1.0 zip in the Claude apps.
+- Several test requests are close to the examples the skill ships, so they prove less; the
+  shared-car rules and the lease-or-buy decision are the ones furthest from them.
+- `executors.md` was not re-checked: its date is still November 2026.
+
 ## 1.0.0 - 22 November 2026
 
 First public release. It follows seven private versions; the behaviour is that of the

@@ -19,13 +19,14 @@ Rules for the model reading this file:
   options, never as "your kit".
 - The file says what was chosen, not what is installed where the prompt will run: in the
   prompt, name the kit's skills with "if installed; tell me if any is missing".
-- It ages: if the date above is empty or old, a tool is missing on the machine, or a
+- If the date above is still blank, nobody has filled the file in: skip it.
+- It ages: if the date above is old, a tool is missing on the machine, or a
   repository has moved on from the reviewed version, say so and re-check instead of
   assuming.
 - Ask whether a project is personal or commercial only when a licence rule depends on
   it. Never assume either.
 
-How to use, at any weight above Light:
+How to use, for Medium and Heavy requests:
 
 1. Find the domain of the request below.
 2. Use the template for the task's weight (SKILL.md, Step 0). In the full template,
@@ -37,9 +38,6 @@ How to use, at any weight above Light:
 4. If a domain is not here, fall back to Step 3 of SKILL.md (and, for Heavy tasks, the
    skill scout). After a Heavy task in a new domain, offer to draft a section for the
    user to add once the tools have been chosen and reviewed.
-
-For a Light request, take at most one working rule or quality criterion from the domain
-and nothing else.
 
 ## Web design and animation (example)
 
